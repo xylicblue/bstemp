@@ -1,0 +1,218 @@
+/* src/components/TradingPanel.css */
+:root {
+  --tp-bg-primary: #131722;
+  --tp-bg-secondary: #1e222d;
+  --tp-border-color: #3d4351;
+  --tp-text-primary: #e0e3eb;
+  --tp-text-secondary: #a0aec0;
+  --tp-text-tertiary: #718096;
+  --tp-accent-blue: #38bdf8;
+  --tp-color-green: #4ade80;
+  --tp-color-red: #f87171;
+  --tp-font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.trading-panel-container {
+  background-color: var(--tp-bg-primary);
+  color: var(--tp-text-primary);
+  padding: 1rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  font-family: var(--tp-font-family);
+  border-left: 1px solid var(--tp-border-color);
+}
+
+/* --- MARKET HEADER --- */
+.market-header .market-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--tp-text-primary);
+}
+
+/* --- NEW MARKET STATS SECTION --- */
+.market-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    background-color: var(--tp-bg-secondary);
+    padding: 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--tp-border-color);
+}
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+.stat-item .label {
+    font-size: 0.75rem;
+    color: var(--tp-text-tertiary);
+    font-weight: 500;
+}
+.stat-item .value {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--tp-text-primary);
+}
+.price-mark {
+    color: var(--tp-accent-blue);
+    font-size: 1rem;
+}
+
+/* --- ORDER ENTRY FORM --- */
+.tp-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  border: 1px solid var(--tp-border-color);
+}
+.tp-tab-btn {
+  background-color: transparent;
+  border: none;
+  color: var(--tp-text-secondary);
+  padding: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  font-size: 0.9rem;
+}
+.tp-tab-btn.active-buy {
+  background-color: rgba(74, 222, 128, 0.2);
+  color: var(--tp-color-green);
+}
+.tp-tab-btn.active-sell {
+  background-color: rgba(248, 113, 113, 0.2);
+  color: var(--tp-color-red);
+}
+
+.order-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border-top: 1px solid var(--tp-border-color);
+  padding-top: 1.25rem;
+}
+.tp-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.tp-form-group label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--tp-text-secondary);
+}
+.input-wrapper {
+    position: relative;
+}
+.tp-input {
+  width: 100%;
+  background-color: var(--tp-bg-secondary);
+  border: 1px solid var(--tp-border-color);
+  color: var(--tp-text-primary);
+  height: 3rem;
+  border-radius: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: border-color 0.2s;
+  padding-right: 4rem; /* Make space for the asset label */
+}
+.tp-input:focus {
+  outline: none;
+  border-color: var(--tp-accent-blue);
+}
+.input-asset-label {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--tp-text-tertiary);
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+
+/* --- SIZE SLIDER & SUMMARY --- */
+.size-slider {
+  display: flex;
+  justify-content: space-between;
+}
+.size-slider button {
+  background-color: #2a2e39;
+  border: 1px solid var(--tp-border-color);
+  color: var(--tp-text-secondary);
+  font-weight: 600;
+  padding: 0.3rem 0;
+  width: 23%;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.size-slider button:hover {
+  background-color: var(--tp-border-color);
+  color: var(--tp-text-primary);
+}
+
+.order-summary-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--tp-text-secondary);
+  padding: 0.2rem 0;
+  border-top: 1px dashed var(--tp-border-color);
+  padding-top: 1rem;
+  margin-top: 0.5rem;
+}
+.order-summary-item span:last-child {
+  font-weight: 600;
+  color: var(--tp-text-primary);
+}
+
+/* --- CTA BUTTON --- */
+.place-order-btn {
+  width: 100%;
+  padding: 0.85rem;
+  border: none;
+  border-radius: 1.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s ease, opacity 0.2s;
+}
+.place-order-btn:hover {
+    opacity: 0.9;
+}
+.place-order-btn:active {
+  transform: scale(0.98);
+}
+.btn-buy {
+  background: var(--tp-color-green);
+  color: var(--tp-bg-primary);
+}
+.btn-sell {
+  background: var(--tp-color-red);
+  color: var(--tp-bg-primary);
+}
+
+/* --- UTILITIES & PLACEHOLDER --- */
+.text-green { color: var(--tp-color-green); }
+.text-red { color: var(--tp-color-red); }
+
+.trading-panel-placeholder {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  text-align: center;
+  padding: 2rem;
+  color: var(--tp-text-secondary);
+}
+.trading-panel-placeholder h3 {
+  color: var(--tp-text-primary);
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+}

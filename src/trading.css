@@ -1,0 +1,245 @@
+/* src/components/TradingDashboard.css */
+
+/* --- Main Dashboard Layout --- */
+.trading-dashboard {
+  display: grid;
+  grid-template-columns: 1fr; /* Default to a single column for mobile */
+  gap: 1rem;
+  color: #ffffff;
+}
+
+/* On large screens, use a multi-column layout */
+@media (min-width: 1024px) {
+  .trading-dashboard {
+    grid-template-columns: repeat(12, 1fr);
+  }
+  .dashboard-markets {
+    grid-column: span 3 / span 3;
+  }
+  .dashboard-main {
+    grid-column: span 9 / span 9;
+  }
+}
+
+.dashboard-main-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+@media (min-width: 1280px) {
+    .dashboard-main-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .dashboard-chart {
+        grid-column: span 2 / span 2;
+    }
+    .dashboard-trade-panel {
+        grid-column: span 1 / span 1;
+    }
+}
+
+/* --- General Panel Styling --- */
+.panel {
+  background-color: #1a202c; /* Equivalent to bg-gray-900 */
+  color: #ffffff;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid #374151; /* Equivalent to border-gray-700 */
+  height: 100%;
+}
+
+/* --- Markets Component --- */
+.markets-container h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  padding: 0 0.5rem;
+}
+
+.markets-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  padding: 0 0.5rem;
+}
+
+/* Styling for Shadcn Input */
+.markets-search-input {
+  background-color: #1f2937; /* bg-gray-800 */
+  border: 1px solid #4b5563; /* border-gray-600 */
+  color: white;
+  height: 2.25rem; /* h-9 */
+  border-radius: 0.375rem;
+  padding: 0.5rem 0.75rem;
+}
+.markets-search-input::placeholder {
+  color: #9ca3af; /* placeholder:text-gray-400 */
+}
+
+/* Styling for Shadcn Tabs */
+.markets-tabs-list {
+  display: flex;
+  width: 100%;
+  background-color: #1f2937;
+  border-radius: 0.375rem;
+  padding: 0.25rem;
+}
+.markets-tabs-trigger {
+  flex: 1;
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+  background: none;
+  border: none;
+  color: #9ca3af;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.markets-tabs-trigger[data-state="active"] {
+  background-color: #374151;
+  color: #ffffff;
+}
+
+/* --- Table Styling (for Shadcn Table) --- */
+.markets-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.markets-table th, .markets-table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+}
+.markets-table th {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  font-weight: 500;
+  text-transform: uppercase;
+  border-bottom: 1px solid #374151;
+}
+.markets-table td {
+  font-size: 0.875rem;
+}
+.markets-table tr {
+  transition: background-color 0.2s;
+}
+.markets-table tbody tr:hover {
+  background-color: rgba(31, 41, 55, 0.5);
+  cursor: pointer;
+}
+.text-right {
+  text-align: right;
+}
+.font-medium {
+  font-weight: 500;
+}
+.text-green {
+  color: #4ade80; /* text-green-400 */
+}
+.text-red {
+  color: #f87171; /* text-red-400 */
+}
+
+/* src/components/TradingDashboard.css */
+
+/* ... (keep all the other styles like .trading-dashboard, .panel, etc.) ... */
+
+/* --- Updated styles for the new button-based tabs --- */
+.markets-tabs-list {
+  display: flex;
+  width: 100%;
+  background-color: #1f2937;
+  border-radius: 0.375rem;
+  padding: 0.25rem;
+}
+
+.markets-tabs-trigger {
+  flex: 1;
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+  background: none;
+  border: none;
+  color: #9ca3af;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+/* This is the new rule for the active button */
+.markets-tabs-trigger.active {
+  background-color: #374151;
+  color: #ffffff;
+}
+
+/* Add a rule for the table wrapper to handle overflow */
+.table-wrapper {
+  overflow-x: auto;
+}
+/* trading.css or index.css */
+
+.trading-page-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #0d1117; /* A dark background for the trading page */
+}
+
+.trading-page-main {
+  flex-grow: 1;
+  padding: 1.5rem 1rem;
+}
+
+@media (min-width: 768px) {
+  .trading-page-main {
+    padding: 2rem;
+  }
+}
+/* Add to your main CSS file like about.css or index.css */
+.trade-button-nav {
+    background-color: #007bff;
+    color: #fff;
+    padding: 0.5rem 1.2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease-in-out;
+}
+.trade-button-nav:hover {
+    background-color: #0069d9;
+    transform: translateY(-2px);
+}
+/* --- STYLES FOR THE UPGRADED TRADING PAGE HEADER --- */
+
+/* A container for the trading page nav links */
+.trading-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1rem; /* Adjust spacing between links */
+}
+
+/* Styling for the NavLink elements */
+.trading-nav-links a {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #a0aec0; /* A soft gray for inactive links */
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.2s ease-in-out;
+  border: 2px solid transparent; /* Reserve space for the active border */
+}
+
+/* Hover effect for inactive links */
+.trading-nav-links a:hover:not(.active) {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+}
+
+/* This is the style for the currently active page link */
+.trading-nav-links a.active {
+  color: #ffffff;
+  background-color: rgba(0, 123, 255, 0.1); /* Subtle blue background */
+  border: 2px solid #007bff; /* Clear blue border */
+}
+/* ... (keep all the other styles like .markets-table, .text-right, etc.) ... */
